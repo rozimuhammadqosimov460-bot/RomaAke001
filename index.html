@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hamham Market | Squishy Shop</title>
+    <link rel="stylesheet" href="./hamham.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">🎀 Hamham Market</div>
+
+      <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Aloqa</a>
+      </nav>
+
+      <div class="header-icons">
+        <button onclick="showFavorites()">
+          ❤️ <span id="fav-count">0</span>
+        </button>
+        <button onclick="toggleCart()">
+          🛒 <span id="cart-count">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <span class="tag">✨ Yangi kolleksiya</span>
+        <h1>Stressni unut,<br />Squishy bilan o‘yna!</h1>
+        <p>
+          Eng yoqimli, yumshoq va eziladigan o‘yinchoqlar faqat Hamham Marketda.
+        </p>
+        <a href="#products" class="main-btn">Xarid qilish →</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="./img/71Lx-bmXe+L.jpg" alt="Squishy kolleksiyasi" />
+      </div>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section class="advantages">
+      <div>
+        🚚
+        <h3>Tez yetkazish</h3>
+        <p>Buyurtmangizni yetkazamiz</p>
+      </div>
+      <div>
+        💗
+        <h3>Sifatli mahsulot</h3>
+        <p>Yoqimli va yumshoq o‘yinchoqlar</p>
+      </div>
+      <div>
+        🎁
+        <h3>Chiroyli qadoq</h3>
+        <p>Sovg‘a qilish uchun ajoyib</p>
+      </div>
+      <div>
+        💌
+        <h3>Yordam xizmati</h3>
+        <p>Har doim aloqadamiz</p>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+      <div class="section-title">
+        <span>💗 BIZNING DO‘KON</span>
+        <h2>Eng yoqimli o‘yinchoqlar</h2>
+        <p>O‘zingizga yoqqan squishy o‘yinchoqni tanlang!</p>
+      </div>
+
+      <div class="shop-tools">
+        <input
+          type="text"
+          id="search"
+          placeholder="🔍 O‘yinchoq qidirish..."
+          oninput="renderProducts()"
+        />
+
+        <select id="sort" onchange="renderProducts()">
+          <option value="default">Saralash</option>
+          <option value="cheap">Arzonidan</option>
+          <option value="expensive">Qimmatidan</option>
+        </select>
+      </div>
+
+      <div class="categories">
+        <button class="active" onclick="filterProducts('Hammasi', this)">
+          Hammasi
+        </button>
+        <button onclick="filterProducts('Dumpling', this)">Dumpling</button>
+        <button onclick="filterProducts('Mochi', this)">Mochi</button>
+        <button onclick="filterProducts('Squishy', this)">Squishy</button>
+        <button onclick="filterProducts('Jelly', this)">Jelly</button>
+        <button onclick="filterProducts('Boshqa', this)">Boshqa</button>
+      </div>
+
+      <div class="product-container" id="product-list"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div>
+        <span>🌸 BIZ HAQIMIZDA</span>
+        <h2>Hamham Market — yumshoqlik olami!</h2>
+        <p>
+          Biz sizga eng qiziqarli va yoqimli eziladigan o‘yinchoqlarni taqdim
+          etamiz. Har bir mahsulot quvonch va zavq ulashish uchun tanlangan.
+        </p>
+        <a href="#products" class="main-btn">Mahsulotlarni ko‘rish</a>
+      </div>
+      <div class="about-image">🧸💗🎀</div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+      <h2>Yangiliklardan xabardor bo‘ling! 💌</h2>
+      <p>Hamham Market yangiliklarini kuzatib boring.</p>
+      <a href="#contact" class="main-btn">Biz bilan bog‘lanish</a>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2>Biz bilan bog‘laning 💗</h2>
+      <p>Instagram: @hamham_market</p>
+      <p>Telegram: @hamham.market</p>
+      <p>Telefon: +998 90 555 88 78</p>
+    </section>
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+    <aside class="cart-panel" id="cart-panel">
+      <button class="close-btn" onclick="closeCart()">✕</button>
+      <h2>🛒 Savatchangiz</h2>
+
+      <div id="cart-items"></div>
+
+      <div class="cart-total">
+        <h3>Jami: <span id="total-price">0</span> so‘m</h3>
+        <button class="main-btn" onclick="openCheckout()">
+          Buyurtma berish
+        </button>
+      </div>
+    </aside>
+
+    <!-- CHECKOUT -->
+    <div class="checkout" id="checkout">
+      <div class="checkout-box">
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+        <h2>💗 Buyurtma berish</h2>
+
+        <form id="order-form">
+          <input type="text" id="name" placeholder="Ismingiz" required />
+          <input
+            type="tel"
+            id="phone"
+            placeholder="Telefon raqamingiz"
+            required
+          />
+          <textarea id="address" placeholder="Manzilingiz" required></textarea>
+          <button type="submit" class="main-btn">Buyurtmani yuborish</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <h2>🎀 Hamham Market</h2>
+      <p>Yumshoqlik va quvonch bir joyda!</p>
+      <p>© 2026 Hamham Market. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script src="./szgfgjn.js"></script>
+  </body>
+</html>

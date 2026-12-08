@@ -1,0 +1,188 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f9;
+    color: #633c50;
+}
+
+header {
+    background: #f6c6dc;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    color: #a63d72;
+    font-size: 35px;
+}
+
+header p {
+    margin: 10px;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #8d3764;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(
+        135deg,
+        #fbd5e5,
+        #fff0f6
+    );
+}
+
+.hero h2 {
+    font-size: 35px;
+    color: #a63d72;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #df80ae;
+    color: white;
+    padding: 13px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.products {
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.products h2 {
+    color: #a63d72;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px #e9bfd0;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+    color: #a63d72;
+}
+
+.card p {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #df80ae;
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #bd5790;
+}
+
+.cart {
+    padding: 35px;
+    background: #fce2ed;
+    text-align: center;
+}
+
+.cart h2 {
+    color: #a63d72;
+    margin-bottom: 15px;
+}
+
+.cart ul {
+    list-style: none;
+}
+
+.cart li {
+    padding: 8px;
+}
+
+.contact {
+    text-align: center;
+    padding: 40px;
+}
+
+.contact h2 {
+    color: #a63d72;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    margin: 10px;
+}
+
+footer {
+    background: #f2bcd3;
+    text-align: center;
+    padding: 20px;
+    color: #713c59;
+}
+
+@media (max-width: 768px) {
+    .product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+}
+
+@media (max-width: 450px) {
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+}

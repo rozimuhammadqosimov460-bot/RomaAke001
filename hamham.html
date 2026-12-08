@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamham Market 🎀</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎀 Hamham Market</h1>
+    <p>Yumshoqlik va quvonch olami!</p>
+    <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#products">Mahsulotlar</a>
+        <a href="#contact">Aloqa</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>Eng yoqimli Squishy o'yinchoqlar!</h2>
+    <p>Ezib o'yna, zavqlan va stressni unut! 💗</p>
+    <a href="#products" class="btn">Xarid qilish</a>
+</section>
+
+<section class="products" id="products">
+    <h2>Bizning mahsulotlarimiz 🧸</h2>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="./img/squishy-butter-tie-dye-squishy-71714145796479.webp" alt="Butter Dumpling">
+            <h3>Butter Squishy</h3>
+            <p>35 000 so'm</p>
+            <button onclick="addCart('Butter Dumpling')">Savatchaga qo'shish</button>
+        </div>
+
+        <div class="card">
+            <img src="./img/image_ed4b3520-3c8b-42b9-9605-c7d2212135d0.webp" alt="Mochi Squishy">
+            <h3>Dumpling Squishy</h3>
+            <p>25 000 so'm</p>
+            <button onclick="addCart('Mochi Squishy')">Savatchaga qo'shish</button>
+        </div>
+
+        <div class="card">
+            <img src="./img/mystery-color-clear-cheese-vaseline-squishy-large-1.webp" alt="Bread Squishy">
+            <h3>Chees Squishy</h3>
+            <p>55 000 so'm</p>
+            <button onclick="addCart('Bread Squishy')">Savatchaga qo'shish</button>
+        </div>
+
+        <div class="card">
+            <img src="./img/KID62-A_1.webp" alt="Fruit Squishy">
+            <h3>Fruit Squishy</h3>
+            <p>25 000 so'm</p>
+            <button onclick="addCart('Fruit Squishy')">Savatchaga qo'shish</button>
+        </div>
+
+        <div class="card">
+            <img src="./img/mystery-glitter-jelly-fish-squishy-1.webp" alt="Jelly Cube">
+            <h3>Jelly Cube</h3>
+            <p>50 000 so'm</p>
+            <button onclick="addCart('Jelly Cube')">Savatchaga qo'shish</button>
+        </div>
+
+        <div class="card">
+            <img src="./img/Rilakkuma_20Toast_201_original.webp" alt="NeeDoh Cube">
+            <h3>bread Cube</h3>
+            <p>45 000 so'm</p>
+            <button onclick="addCart('NeeDoh Cube')">Savatchaga qo'shish</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart">
+    <h2>🛒 Savatcha</h2>
+    <ul id="cart-list"></ul>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Biz bilan bog'laning 💌</h2>
+    <p>Telegram: @hamhammarket</p>
+    <p>Instagram: @hamhammarket</p>
+</section>
+
+<footer>
+    <p>© 2026 Hamham Market | Barcha huquqlar himoyalangan 💗</p>
+</footer>
+
+<script>
+    function addCart(name) {
+        const list = document.getElementById("cart-list");
+        const item = document.createElement("li");
+        item.textContent = name + " savatchaga qo'shildi 💕";
+        list.appendChild(item);
+    }
+</script>
+
+</body>
+</html>
